@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stassi | Bio Links</title>
+    
+    <link rel="icon" type="image/png" href="/Stassi profile.png">
+
+    <style>
+        :root {
+            --primary-glow: #00d2ff;
+            --secondary-glow: #3a7bd5;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #ffffff;
+            --modal-bg: rgba(15, 23, 42, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        /* Animated Background Blobs */
+        .blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-50%, -50%); }
+            to { transform: translate(50%, 50%); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 20px;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-header img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--glass-border);
+            margin-bottom: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+        }
+
+        h1 { font-size: 1.8rem; margin-bottom: 5px; font-weight: 700; }
+        p { font-size: 0.9rem; opacity: 0.7; margin-bottom: 30px; letter-spacing: 1px; }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Base style for all items to ensure they look identical */
+        .link-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 16px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .link-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.03);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+        }
+
+        /* Modal Styling */
+        #popup-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--modal-bg);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            max-width: 320px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content h2 { font-size: 1.3rem; margin-bottom: 10px; color: var(--primary-glow); }
+        .modal-content p { font-size: 0.95rem; margin-bottom: 25px; line-height: 1.5; }
+
+        .close-btn {
+            background: linear-gradient(90deg, var(--primary-glow), var(--secondary-glow));
+            color: #0f172a;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        .footer { margin-top: 40px; font-size: 0.7rem; opacity: 0.4; text-transform: uppercase; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <div class="blob"></div>
+
+    <div class="container">
+        <div class="profile-header">
+            <img src="/Stassi profile.png" alt="Stassi">
+            <h1>Katherine Arnold Wright</h1>
+            <p>Digital Creator</p>
+        </div>
+
+        <div class="links-list">
+            <a href="https://www.instagram.com/katherinearnoldwright/" target="_blank" class="link-item">Instagram</a>
+            
+            <div class="link-item" onclick="showPopup('LinkedIn')">Facebook</div>
+            
+            <a href="https://wa.link/9n4ybj" target="_blank" class="link-item">WhatsApp</a>
+            
+
+            <div class="link-item" onclick="showPopup('YouTube')">YouTube Channel</div>
+        </div>
+
+        <div class="footer">&copy; 2026 Crafted by Katherine</div>
+    </div>
+
+    <div id="popup-modal">
+        <div class="modal-content">
+            <h2 id="modal-title">In Progress</h2>
+            <p>I'm currently putting the finishing touches on this. Check back soon!</p>
+            <button class="close-btn" onclick="closePopup()">Got it!</button>
+        </div>
+    </div>
+
+    <script>
+        function showPopup(platform) {
+            document.getElementById('modal-title').innerText = platform + ' In Progress';
+            document.getElementById('popup-modal').style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('popup-modal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('popup-modal')) {
+                closePopup();
+            }
+        }
+    </script>
+
+</body>
+</html>
